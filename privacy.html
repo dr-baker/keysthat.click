@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy in Keys</title>
+  <link rel="icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    body { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem; background: #faf8f4; color: #1d1d1f; font: 1rem/1.6 var(--sans); }
+    h1, h2 { font-family: var(--display); line-height: 1.2; }
+    h2 { margin-top: 2.5rem; }
+    a { color: inherit; }
+  </style>
+</head>
+<body><main><h1>Privacy in Keys</h1>
+<p>Keys uses Input Monitoring to play a sound when you press or release a key. It uses the key’s position to place the sound between the speakers. <strong>Keys doesn’t save or send the text you type.</strong> You can turn off its access in System Settings → Privacy &amp; Security → Input Monitoring.</p>
+<h2>What stays on your Mac</h2>
+<ul>
+<li>Force sensing uses motion from your Mac to estimate how firmly you type. If you run calibration or a typing study, Keys saves local measurements and the prompts or keyboard regions used for those exercises. You can find them in <code>~/Library/Application Support/Keys/</code>.</li>
+<li><strong>Pause on microphone</strong> checks whether a microphone is in use. Keys may show the name of the app using it. Keys doesn’t record microphone audio.</li>
+<li>Keys counts playback problems in memory and writes short error labels to the macOS system log. It can read crash and hang counts from macOS. It also measures the delay from key down to sound. It keeps the latest 24 delays and a tally of the rest until you quit, without the key or the time of day. When playback goes idle, it logs those delays to the macOS system log at a level macOS normally keeps in memory only. Ordinary typing creates no timing files. If an older version saved press times, <strong>Updates &amp; Support</strong> lets you find those files or move them to the Trash.</li>
+</ul>
+<h2>What can leave your Mac</h2>
+<p><strong>Updates.</strong> Choosing <strong>Check for Updates</strong> contacts the update host. You can turn on daily checks separately. The request identifies the Keys build. A download happens when you choose to install an update.</p>
+<p><strong>Basic usage, on by default.</strong> Keys mentions this the first time you open it, then waits an hour so you can turn it off before anything is sent. After that it sends one small report a day with:</p>
+<ul>
+<li>the Keys build, major macOS version and your region setting, such as US</li>
+<li>which Keys settings are on, such as stereo or force sensing</li>
+<li>whether you played a sound, opened Keys, previewed a sound, tested typing, opened calibration or paused, with no counts or times</li>
+<li>the month reporting began, and whether this is the first report</li>
+<li>the name of the download link you used, such as “youtube”</li>
+<li>a random-looking code</li>
+</ul>
+<p>Keys makes the code by hashing the current month with a random secret that never leaves your Mac. The same Mac gets an unrelated code next month. The code lets us count each Mac once. It isn’t derived from your hardware, name or accounts.</p>
+<p>To stop, open <strong>Updates &amp; Support → Privacy</strong> and turn off <strong>Share basic usage</strong>. Keys deletes the secret and stays off after updates.</p>
+<p><strong>Performance details, off by default.</strong> If you turn on <strong>Share performance details</strong>, Keys sends a separate report at most once a day. It includes the Keys build, macOS version, Mac model such as Mac15,3, your median and 95th percentile key-to-sound delay, and whether built-in speakers, force sensing and stereo are on. It also answers six yes-or-no questions. Did Keys encounter audio, keyboard input, sensor or update problems? Did macOS report a crash or a hang? Each report has a new random ID, so it can’t be matched to your basic usage or to another day.</p>
+<p>Neither report includes typed text, key codes, how much you type, press times, motion readings, microphone activity, app names or crash logs.</p>
+<p><strong>Website and downloads.</strong> If you arrive from a link with a campaign name, such as “youtube”, the site offers a download labeled with that name. Everyone who uses the same link gets the same label. If the link has no name, the site may work out the campaign from the website you came from.</p>
+<p>The site reports:</p>
+<ul>
+<li>the visit, the campaign, short labels in the link, the referring site’s domain and the kind of device, such as Mac or iPhone</li>
+<li>whether you stayed ten seconds and which sections you reached</li>
+<li>whether you played the demo, which demo options and films you tried and how much of a film you watched</li>
+<li>whether you clicked download, and whether the demo’s sound failed</li>
+</ul>
+<p>It never reports which keys you press. It uses no cookies and makes a new random ID each time the page loads. Browsers that send Global Privacy Control or Do Not Track are left out. GitHub hosts the site and sees your IP address when you connect.</p>
+<p><strong>Who receives it.</strong> <a href="https://posthog.com/privacy">PostHog</a> stores these reports in the United States for up to one year. Update, download and analytics hosts can see your IP address when you connect. We ask PostHog not to store it or look up your location from it.</p>
+<p><strong>Support.</strong> Use <strong>Updates &amp; Support → Review Report</strong> to see the exact text you can copy or save. It includes your settings, counts of playback problems and recent key-to-sound delays. Email opens a draft without attachments. You choose what to send to <a href="mailto:danielappsupport@gmail.com">danielappsupport@gmail.com</a>.</p>
+</main></body>
+</html>

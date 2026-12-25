@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Keys Display";
+  src: url("stereo/film/type/KeysDisplay.woff2") format("woff2");
+  font-weight: 340 820;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Keys Text";
+  src: url("stereo/film/type/KeysText.woff2") format("woff2");
+  font-weight: 340 820;
+  font-display: swap;
+}
+
+:root {
+  --sans: "Keys Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: "Keys Display", -apple-system, BlinkMacSystemFont, sans-serif;
+}
